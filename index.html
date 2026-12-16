@@ -4,29 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0a0c">
-<title>Under maintenance | Free Movies Baby</title>
+<meta name="theme-color" content="#fbfaf7">
+<title>Back soon | Free Movies Baby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0}
-  body{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;color:#f7f4eb;
-    background:radial-gradient(ellipse at 50% 0%,#2a1418 0%,#0a0a0c 65%);
-    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  main{max-width:460px}
-  .icon{font-size:56px;margin-bottom:20px}
-  h1{font-family:ui-serif,Georgia,serif;font-weight:500;font-size:clamp(28px,6vw,40px);margin-bottom:14px}
-  p{color:rgba(247,244,235,.72);line-height:1.6;font-size:17px}
-  .note{margin-top:22px;padding:14px 18px;border:1px solid rgba(255,255,255,.2);border-radius:16px;
-    background:rgba(255,255,255,.05);font-size:15px}
-  footer{margin-top:28px;font-size:13px;color:rgba(247,244,235,.45)}
+  html,body{height:100%}
+  body{background:#fbfaf7;color:#f7f4eb;font-family:"DM Sans",system-ui,sans-serif;overflow:hidden}
+  .frame{position:relative;isolation:isolate;display:grid;place-items:center;height:calc(100dvh - 20px);
+    margin:10px;border-radius:28px;overflow:hidden;background:#0b0b0c;padding:24px}
+  .bg{position:absolute;inset:-4%;z-index:-2;background:#0b0b0c url("/backgrounds/poster-wall.webp") center/cover no-repeat;
+    animation:drift 40s ease-in-out infinite alternate}
+  .frame::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(ellipse at 50% 55%,rgba(8,8,10,.55) 0%,rgba(8,8,10,.5) 55%,rgba(8,8,10,.75) 100%)}
+  @keyframes drift{to{transform:scale(1.06) translate3d(-1.5%,-2%,0)}}
+  .glass{width:min(520px,100%);padding:44px 36px 36px;text-align:center;border-radius:28px;
+    background:linear-gradient(135deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 45%,rgba(255,255,255,.07) 100%),rgba(12,12,16,.28);
+    border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px) saturate(140%);-webkit-backdrop-filter:blur(8px) saturate(140%);
+    box-shadow:inset .5px 1px 0 rgba(255,255,255,.55),inset -.5px -.5px 0 rgba(255,255,255,.14),inset 0 0 16px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.5);
+    animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  .logo{width:96px;color:#fffaf0;margin-bottom:22px;filter:drop-shadow(0 4px 20px rgba(0,0,0,.6))}
+  .badge{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:3px;
+    color:rgba(255,255,255,.85);margin-bottom:14px}
+  .badge::before{content:"";width:3px;height:16px;border-radius:2px;background:#e50914}
+  h1{font:400 clamp(30px,6vw,44px)/1.06 ui-serif,Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:#fffaf0;
+    margin-bottom:16px;text-shadow:0 4px 40px rgba(0,0,0,.75)}
+  p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.88)}
+  .pill{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 22px;border-radius:999px;font-size:13px;font-weight:600;
+    background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06)),rgba(12,12,16,.2);
+    border:1px solid rgba(255,255,255,.3);box-shadow:inset .5px 1px 0 rgba(255,255,255,.5)}
+  .dot{width:6px;height:6px;border-radius:50%;background:#f3d487;box-shadow:0 0 11px rgba(243,212,135,.9);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){.bg,.glass,.dot{animation:none}}
+  @media(max-width:700px){.bg{background-image:url("/backgrounds/poster-wall-mobile.webp")}.glass{padding:36px 24px 28px}}
 </style>
 </head>
 <body>
-<main>
-  <div class="icon">🎬</div>
-  <h1>We'll be right back</h1>
-  <p>Sorry, Free Movies Baby is under maintenance while we tidy up the projector. Your next movie night is only briefly delayed.</p>
-  <p class="note">We'll email you as soon as we're back. Thanks for your patience! 🍿</p>
-  <footer>Free Movies Baby</footer>
-</main>
+<div class="frame">
+  <div class="bg"></div>
+  <main class="glass">
+    <svg class="logo" viewBox="0 0 176 67" fill="none" aria-label="Free Movies Baby">
+      <defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="176" height="67"><rect width="176" height="67" fill="white"/>
+        <text x="90" y="37" fill="black" font-family="DM Sans,Arial,sans-serif" font-size="25" font-weight="800" letter-spacing="1.5">FMB</text></mask></defs>
+      <path d="M17 10v13c0 8-5 15-12 19l-3-5c3-2 5-5 5-8H2V10h15Z" fill="currentColor"/>
+      <path d="M40 10v13c0 8-5 15-12 19l-3-5c3-2 5-5 5-8h-5V10h15Z" fill="currentColor"/>
+      <path d="M47 11 174 2v63L47 39Z" fill="currentColor" mask="url(#m)"/>
+    </svg>
+    <div class="badge">UNDER MAINTENANCE</div>
+    <h1>We'll be right back</h1>
+    <p>Sorry, the projector's getting a tune-up. Your next movie night is only briefly delayed.</p>
+    <div class="pill"><span class="dot"></span>We'll email you the moment we're back 🍿</div>
+  </main>
+</div>
 </body>
 </html>
